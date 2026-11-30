@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Security: only this site's own files may load; external links open without sending the page URL -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Nitika Das — UI/UX Designer</title>
+  <meta name="description" content="Portfolio of Nitika Das, UI/UX Designer based in Delhi." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Reusable arrow icon (from the "Arrow right" component) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 20 20">
+      <path d="M4.25 10h11.66M10.08 15.83 15.91 10l-5.83-5.83" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a class="nav__logo" href="#top">nitika das</a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="assets/docs/nitika-das-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </nav>
+      <div class="nav__cta">
+        <a class="btn btn--primary" href="mailto:nitika23111998@gmail.com">
+          Get in Touch
+          <svg class="btn__icon"><use href="#icon-arrow" /></svg>
+        </a>
+      </div>
+      <!-- Tablet: hamburger menu -->
+      <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+      </button>
+      <div class="nav__menu" id="navMenu">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="assets/docs/nitika-das-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a class="btn btn--primary" href="mailto:nitika23111998@gmail.com">
+          Get in Touch
+          <svg class="btn__icon"><use href="#icon-arrow" /></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="top">
+    <main>
+
+      <!-- ============ HERO ============
+           Default  → stickers orbit clockwise around the name
+           Content  → after a delay they stick onto the phone
+           Open     → on scroll they spread out around the portrait -->
+      <section class="hero-wrap" id="hero">
+        <div class="hero-pin">
+          <div class="stage hero-stage" data-stage-w="1232" data-stage-h="720" data-stage-w-tab="720" data-stage-h-tab="528" data-stage-fluid>
+            <div class="stage__inner">
+              <div class="hero" id="heroCard">
+
+                <!-- Sky background (Figma: image 19927) -->
+                <div class="media hero__sky">
+                  <img src="assets/img/hero-sky.webp" alt="" />
+                </div>
+
+                <!-- Default screen: dark card -->
+                <div class="hero__dark"></div>
+
+                <!-- Content screen: big name -->
+                <p class="hero__big hero__big--left" aria-hidden="true">nitika </p>
+                <p class="hero__big hero__big--right" aria-hidden="true">das</p>
+
+                <!-- Open screen: headline -->
+                <h2 class="hero__story">Every Pixel has<br />a Story!</h2>
+
+                <!-- Portrait (Figma: image 19934) -->
+                <div class="media hero__portrait">
+                  <img src="assets/img/hero-portrait.webp" alt="Nitika holding her phone" />
+                </div>
+
+                <!-- Stickers (positions driven by js/main.js).
+                     Wrapper = position + drop shadow (stays upright); img = rotation/scale.
+                     data-card = overlay shown on hover; data-action = what a click does. -->
+                <span class="hero__sticker" data-sticker="workhard" data-card="quote">
+                  <img src="assets/img/hero-workhard.webp" alt="Work hard, stay humble sticker" tabindex="-1" />
+                </span>
+                <span class="hero__sticker" data-sticker="envelope" data-card="email" data-action="mail">
+                  <img src="assets/img/hero-envelope.webp" alt="Envelope sticker — email Nitika" tabindex="-1" />
+                  <span class="sticker-hint" style="--hint-top:46px" data-verb-text="to reach out">Click to reach out</span>
+                </span>
+                <span class="hero__sticker" data-sticker="laptop" data-card="experience" data-action="experience">
+                  <img src="assets/img/hero-laptop.webp" alt="Laptop sticker — go to experience" tabindex="-1" />
+                  <span class="sticker-hint" style="--hint-top:60px" data-verb-text="to explore">Click to explore</span>
+                </span>
+                <span class="hero__sticker" data-sticker="hello" data-card="about-me">
+                  <img src="assets/img/hero-hello.webp" alt="Hello I'm Designer sticker" tabindex="-1" />
+                </span>
+                <span class="hero__sticker" data-sticker="headphones" data-card="listening" data-action="song">
+                  <img src="assets/img/hero-headphones.webp" alt="Headphones sticker — play the song" tabindex="-1" />
+                  <span class="sticker-hint song-hint" aria-live="polite"></span>
+                  <!-- onboarding step 1: highlight + tip (shown once per session) -->
+                  <span class="onboard-ring" aria-hidden="true"></span>
+                  <span class="onboard-tip" role="status">Psst! Click me to play a tune ♪</span>
+                </span>
+                <span class="hero__sticker" data-sticker="clapper" data-card="hobbies">
+                  <img src="assets/img/hero-clapper.webp" alt="Movie clapper sticker" tabindex="-1" />
+                </span>
+
+                <!-- Onboarding: dims the hero (25%) so only the music sticker stands out; step 2 toast -->
+                <div class="onboard-dim" aria-hidden="true"></div>
+                <p class="onboard-toast" role="status">Now explore the other stickers!</p>
+
+                <!-- Sticker overlays (Figma: Quote / Email / About me / Experience / I am listening to / Hobbies) -->
+                <div class="sticker-card" data-card="quote"><img src="assets/img/overlays/quote.svg" alt="The moto of my Life" /></div>
+                <div class="sticker-card" data-card="email"><img src="assets/img/overlays/email.svg" alt="You can reach me out on nitika23111998@gmail.com" /></div>
+                <div class="sticker-card" data-card="about-me"><img src="assets/img/overlays/about-me.svg" alt="I design for humans, not imaginary users." /></div>
+                <div class="sticker-card" data-card="experience"><img src="assets/img/overlays/experience.svg" alt="2+ years of experience, UI/UX Designer" /></div>
+                <div class="sticker-card" data-card="listening"><img src="assets/img/overlays/listening.svg" alt="Currently I am listening to: Aaj Kal Zindagi — Wake up sid" /></div>
+                <div class="sticker-card" data-card="hobbies"><img src="assets/img/overlays/hobbies.svg" alt="Apart from working with pixels I also like to create content, explore the unexplored and edit basic videos" /></div>
+                <span class="song-hint" aria-live="polite">Click to play</span>
+                <audio id="heroSong" src="assets/audio/aaj-kal-zindagi.mp3" preload="none"></audio>
+
+                <!-- Default screen: small name -->
+                <h1 class="hero__name">nitika das</h1>
+
+                <!-- Content screen: intro -->
+                <p class="hero__intro"><strong>UI/UX Designer</strong> with experience across enterprise SaaS to consumer marketplace designing products that solve real problems and create meaningful experiences.</p>
+                <dl class="hero__facts">
+                  <div><dt>Based in</dt><dd>Delhi</dd></div>
+                  <div><dt>Experience</dt><dd>2+ years</dd></div>
+                </dl>
+
+                <!-- Scroll cue -->
+                <div class="scroll-cue" aria-hidden="true">
+                  <span class="scroll-cue__mouse"><span class="scroll-cue__wheel"></span></span>
+                  <svg class="scroll-cue__arrow" viewBox="0 0 20 20"><path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </div>
+              </div>
+
+              <img class="hero__tape" src="assets/img/tape-check.webp" alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SKILLS MARQUEE ============ -->
+      <section class="skills" aria-label="Skills">
+        <div class="marquee skills__track">
+          <div class="skills__set">
+            <span>Product Design</span>
+            <img src="assets/img/skill-1.webp" alt="" width="59" height="51" />
+            <span>AI-Assisted Design</span>
+            <img src="assets/img/skill-2.webp" alt="" width="53" height="52" />
+            <span>User-Centred Design</span>
+            <img src="assets/img/skill-3.webp" alt="" width="43" height="52" />
+            <span>Wire framing &amp; Prototyping</span>
+            <img src="assets/img/skill-2.webp" alt="" width="53" height="52" />
+            <span>High-Fidelity Designs</span>
+            <img src="assets/img/skill-1.webp" alt="" width="59" height="51" />
+            <span>Interaction Design</span>
+            <img src="assets/img/skill-2.webp" alt="" width="53" height="52" />
+          </div>
+          <!-- duplicate set is added by js/main.js for the seamless loop -->
+        </div>
+      </section>
+
+      <!-- ============ PROJECTS (stacking cards) ============ -->
+      <section class="section projects" id="projects">
+        <div class="section-head">
+          <h2 class="h2" data-reveal>Projects</h2>
+          <p class="lead" data-reveal style="--d:.1s">A focused selection of innovative design solutions &amp; user interfaces.</p>
+        </div>
+
+        <div class="projects__list">
+
+          <article class="project-card" style="--i:0">
+            <div class="project-card__body">
+              <div class="project-card__info">
+                <div class="project-card__top">
+                  <img class="project-card__logo" src="assets/img/logo-awfis-goldenflitch.webp" alt="awfis x goldenflitch" width="196" height="26" />
+                  <h3 class="h3" data-reveal>Awfis Co-working Mobile App</h3>
+                  <p class="sub" data-reveal style="--d:.08s">Redesigned the Awfis co-working app to simplify navigation, seamless booking flows &amp; better discoverability</p>
+                </div>
+                <dl class="meta" data-reveal style="--d:.16s">
+                  <div><dt>My Role</dt><dd>UI/UX Designer</dd></div>
+                  <div><dt>Duration</dt><dd>Apr 2026 {1 - 1.5 Months}</dd></div>
+                </dl>
+              </div>
+              <a class="btn btn--soft" href="https://www.figma.com/proto/Y8dTqyKHNnbEF1N6OaxEI2/Rate?node-id=2321-313&amp;p=f&amp;viewport=45%2C316%2C0.04&amp;t=sL5QqVBaDkFE1mA6-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2321%3A313&amp;page-id=2318%3A312" target="_blank" rel="noopener noreferrer" data-reveal style="--d:.24s">Read Case Study <svg class="btn__icon"><use href="#icon-arrow" /></svg></a>
+            </div>
+            <picture>
+              <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/project-1.webp" />
+              <img class="project-card__visual" src="assets/img/project-1.webp" alt="Awfis co-working mobile app preview" width="458" height="372" />
+            </picture>
+          </article>
+
+          <article class="project-card" style="--i:1">
+            <div class="project-card__body">
+              <div class="project-card__info">
+                <div class="project-card__top">
+                  <img class="project-card__logo" src="assets/img/logo-awfis-goldenflitch.webp" alt="awfis x goldenflitch" width="196" height="26" />
+                  <h3 class="h3" data-reveal>Awfis Website</h3>
+                  <p class="sub" data-reveal style="--d:.08s">Reimagining Awfis' Website Experience</p>
+                </div>
+                <dl class="meta" data-reveal style="--d:.16s">
+                  <div><dt>My Role</dt><dd>UI/UX Designer</dd></div>
+                  <div><dt>Duration</dt><dd>Nov 2025 {1.5 Months}</dd></div>
+                </dl>
+              </div>
+              <a class="btn btn--soft" href="https://www.figma.com/proto/Y8dTqyKHNnbEF1N6OaxEI2/Rate?node-id=2337-1199&amp;p=f&amp;viewport=45%2C316%2C0.04&amp;t=pqz8v6um182xxv7l-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2337%3A1199&amp;page-id=2332%3A912" target="_blank" rel="noopener noreferrer" data-reveal style="--d:.24s">Read Case Study <svg class="btn__icon"><use href="#icon-arrow" /></svg></a>
+            </div>
+            <picture>
+              <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/project-2.webp" />
+              <img class="project-card__visual" src="assets/img/project-2.webp" alt="Awfis website preview" width="458" height="373" />
+            </picture>
+          </article>
+
+          <article class="project-card" style="--i:2">
+            <div class="project-card__body">
+              <div class="project-card__info">
+                <div class="project-card__top">
+                  <img class="project-card__logo" src="assets/img/logo-awfis-goldenflitch.webp" alt="awfis x goldenflitch" width="196" height="26" />
+                  <h3 class="h3" data-reveal>Awfis Podcast</h3>
+                  <p class="sub" data-reveal style="--d:.08s">Exploring Podcast Studios as a New Awfis Product</p>
+                </div>
+                <dl class="meta" data-reveal style="--d:.16s">
+                  <div><dt>My Role</dt><dd>UI/UX Designer</dd></div>
+                  <div><dt>Duration</dt><dd>Jun 2026 {2 Days}</dd></div>
+                </dl>
+              </div>
+              <a class="btn btn--soft" href="https://www.figma.com/proto/Y8dTqyKHNnbEF1N6OaxEI2/Rate?node-id=2522-1057&amp;p=f&amp;viewport=89%2C205%2C0.05&amp;t=w8To1RRwrKIaWtq6-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2522%3A1057&amp;page-id=2522%3A973" target="_blank" rel="noopener noreferrer" data-reveal style="--d:.24s">Read Case Study <svg class="btn__icon"><use href="#icon-arrow" /></svg></a>
+            </div>
+            <picture>
+              <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/project-3.webp" />
+              <img class="project-card__visual" src="assets/img/project-3.webp" alt="Awfis podcast studio website preview" width="458" height="373" />
+            </picture>
+          </article>
+
+          <article class="project-card" style="--i:3">
+            <div class="project-card__body">
+              <div class="project-card__info">
+                <div class="project-card__top project-card__top--flaunte">
+                  <img class="project-card__logo project-card__logo--flaunte" src="assets/img/logo-flaunte.webp" alt="Flaunte" width="81" height="23" />
+                  <h3 class="h3" data-reveal>Flaunte Ecommerce Mobile App</h3>
+                  <p class="sub" data-reveal style="--d:.08s">Placeholder content</p>
+                </div>
+                <dl class="meta" data-reveal style="--d:.16s">
+                  <div><dt>My Role</dt><dd>UI/UX Designer</dd></div>
+                  <div><dt>Duration</dt><dd>Sep 2024 {2 Months}</dd></div>
+                </dl>
+              </div>
+              <button class="btn btn--soft" type="button" data-coming-soon aria-haspopup="dialog" data-reveal style="--d:.24s">Read Case Study <svg class="btn__icon"><use href="#icon-arrow" /></svg></button>
+            </div>
+            <picture>
+              <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/project-4.webp" />
+              <img class="project-card__visual" src="assets/img/project-4.webp" alt="Flaunte ecommerce app preview" width="458" height="373" />
+            </picture>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ============ TOOLS (wheel revolves anticlockwise) ============ -->
+      <section class="tools" aria-labelledby="tools-title">
+        <div class="tools__inner">
+          <div class="section-head tools__head">
+            <h2 class="h2" id="tools-title" data-reveal>Tools i swear by</h2>
+            <p class="lead" data-reveal style="--d:.1s">Set of tools that fuel my creativity and streamline my design process.</p>
+          </div>
+          <div class="stage tools__stage" data-stage-w="1232" data-stage-h="557" data-stage-w-tab="720" data-stage-h-tab="596">
+            <div class="stage__inner">
+              <div class="wheel" id="wheel" aria-label="Figma, Framer, Claude, Illustrator, Notion, v0 and Lovable">
+                <span class="wheel__ring wheel__ring--outer"></span>
+                <span class="wheel__ring wheel__ring--inner"></span>
+                <div class="wheel__spin">
+                  <!-- 12 slots, 30° apart. Order (clockwise from the left horizon) matches the design:
+                       v0, Illustrator, Framer, Figma, Claude, Notion, Lovable — the lower, hidden
+                       half repeats tools so the top arc is always full while it turns. -->
+                  <span class="wheel__slot" style="--a:-90deg"><img src="assets/img/tool-v0.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:-60deg"><img src="assets/img/tool-illustrator.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:-30deg"><img src="assets/img/tool-framer.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:0deg"><img src="assets/img/tool-figma.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:30deg"><img src="assets/img/tool-claude.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:60deg"><img src="assets/img/tool-notion.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:90deg"><img src="assets/img/tool-lovable.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:120deg"><img src="assets/img/tool-illustrator.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:150deg"><img src="assets/img/tool-framer.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:180deg"><img src="assets/img/tool-figma.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:210deg"><img src="assets/img/tool-claude.webp" alt="" /></span>
+                  <span class="wheel__slot" style="--a:240deg"><img src="assets/img/tool-notion.webp" alt="" /></span>
+                </div>
+              </div>
+              <img class="abs tools__person" src="assets/img/tools-person.webp" alt="Nitika sitting with her laptop, pointing at her tools" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE (folders expand on click) ============ -->
+      <section class="section experience" id="experience">
+        <div class="stage folders" id="folders" data-stage-w="1120" data-stage-h="657" data-stage-w-tab="672" data-stage-h-tab="621" data-open="0">
+          <div class="stage__inner">
+
+            <div class="folder" data-folder="1" role="button" tabindex="0" aria-expanded="false" aria-label="Goldenflitch Studios">
+              <picture>
+                <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/folder-1.webp" />
+                <img class="folder__shape" src="assets/img/folder-1.webp" alt="" />
+              </picture>
+              <div class="folder__top">
+                <h3 class="folder__title">Goldenflitch Studios</h3>
+                <div class="folder__details">
+                  <p class="folder__role"> UI/UX Designer</p>
+                  <div class="folder__timeline"><span>Jul 2024</span><span>-</span><span class="pill">Present</span></div>
+                </div>
+                <ul class="folder__list">
+                  <li>Led end-to-end UX/UI design for more than 4+ digital projects.<br />Created wireframes, user flows, and prototypes for multiple web and mobile products, managing projects from start to finish.</li>
+                  <li>Developed design systems and UI standards, ensuring product consistency.</li>
+                  <li>Streamlined project timelines, reducing delivery from 30 days to under 10. Utilized tools like Figma and Claude to translate business needs into effective design solutions.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="folder" data-folder="2" role="button" tabindex="0" aria-expanded="false" aria-label="Awfis Private Limited">
+              <picture>
+                <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/folder-2.webp" />
+                <img class="folder__shape" src="assets/img/folder-2.webp" alt="" />
+              </picture>
+              <img class="abs folder__pin" src="assets/img/pin-1.webp" alt="" style="left:395px; top:0; width:149px;" />
+              <div class="folder__top">
+                <h3 class="folder__title">Awfis Private Limited</h3>
+                <div class="folder__details">
+                  <p class="folder__role">[Goldenflitch Studios] - UI/UX Designer</p>
+                  <p>Apr 2025 - Aug 2026</p>
+                </div>
+                <ul class="folder__list">
+                  <li>Led end-to-end UX/UI design, translating business requirements into user flows, wireframes, prototypes and responsive interfaces.</li>
+                  <li>Collaborated with stakeholders, marketing and development teams, conducting competitor analysis and design iterations to improve user experience.</li>
+                  <li>Built reusable design systems and leveraged AI tools to accelerate ideation, prototyping and design delivery.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="folder" data-folder="3" role="button" tabindex="0" aria-expanded="false" aria-label="Decode Pathshala">
+              <picture>
+                <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/folder-3.webp" />
+                <img class="folder__shape" src="assets/img/folder-3.webp" alt="" />
+              </picture>
+              <img class="abs folder__pin" src="assets/img/pin-2.webp" alt="" style="left:506px; top:-3px; width:149px;" />
+              <div class="folder__top">
+                <h3 class="folder__title">Decode Pathshala</h3>
+                <div class="folder__details">
+                  <p class="folder__role">UI/UX Design Intern</p>
+                  <p>Jun 2024 - Jul 2024</p>
+                </div>
+                <ul class="folder__list">
+                  <li>Designed responsive UX/UI for 2+ digital products, translating business requirements into production-ready interfaces.</li>
+                  <li>Created 4+ user flows, wireframes and interactive figma prototypes to support stakeholder validation and development handoffs.</li>
+                  <li>Built reusable UI components and collaborated with developers to maintain design consistency and quality through delivery.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="folder folder--front" data-folder="4">
+              <picture>
+                <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/folder-4.webp" />
+                <img class="folder__shape" src="assets/img/folder-4.webp" alt="" />
+              </picture>
+              <h2 class="folder__headline" data-reveal>Where I&nbsp; have delivered solutions with value</h2>
+              <img class="abs folder__tape" src="assets/img/tape-flowers.webp" alt="" />
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SNEAK PEEK (continuous marquee) ============ -->
+      <section class="section peek" aria-labelledby="peek-title">
+        <div class="section-head">
+          <h2 class="h2" id="peek-title" data-reveal>A sneak peek into my life</h2>
+          <p class="lead" data-reveal style="--d:.1s">The life I have away from the screens and pixels.</p>
+        </div>
+        <div class="stage peek__strip" data-stage-w="1280" data-stage-h="500" data-stage-floor="0.55" data-stage-h-tab="440" data-stage-floor-tab="1">
+          <div class="stage__inner">
+            <div class="peek__mask">
+              <div class="peek__track">
+                <!-- one loop (1155.8px wide); js/main.js clones it for the seamless loop -->
+                <div class="peek__set">
+                  <img class="abs" src="assets/img/stamp-2.webp" alt="Photo stamp" style="left:44px;  top:9px;   width:284px;" />
+                  <img class="abs" src="assets/img/stamp-3.webp" alt="Photo stamp" style="left:302px; top:54px;  width:230px;" />
+                  <img class="abs" src="assets/img/stamp-4.webp" alt="Photo stamp" style="left:525px; top:70px;  width:229px;" />
+                  <img class="abs" src="assets/img/stamp-5.webp" alt="Photo stamp" style="left:758px; top:108px; width:208px;" />
+                  <img class="abs" src="assets/img/stamp-6.webp" alt="Photo stamp" style="left:974px; top:108px; width:240px;" />
+                  <img class="abs" src="assets/img/clip-1.webp"     alt="" style="left:56px;  top:105px; width:92px;" />
+                  <img class="abs" src="assets/img/clip-2.webp"     alt="" style="left:700px; top:116px; width:87px;" />
+                  <img class="abs" src="assets/img/word-dump.webp"  alt="dump!" style="left:930px; top:120px; width:134px;" />
+                  <img class="abs" src="assets/img/word-recap.webp" alt="recap" style="left:223px; top:313px; width:166px;" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" id="contact">
+      <div class="footer__main">
+        <div class="footer__left">
+          <h2 class="footer__title" data-reveal>Thanks for the Time</h2>
+          <a class="btn btn--primary" href="mailto:nitika23111998@gmail.com" data-reveal style="--d:.1s">
+            Get in Touch
+            <svg class="btn__icon"><use href="#icon-arrow" /></svg>
+          </a>
+        </div>
+        <div class="footer__cols">
+          <div class="footer__col" data-reveal style="--d:.1s">
+            <h3>{ Links }</h3>
+            <a href="https://www.linkedin.com/in/nitikaaa23" target="_blank" rel="noopener noreferrer">Linkedin</a>
+            <a href="mailto:nitika23111998@gmail.com">Email</a>
+            <a href="assets/docs/nitika-das-resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+          </div>
+          <div class="footer__col" data-reveal style="--d:.18s">
+            <h3>{ Navigate }</h3>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy;2026 nitika das. All rights reserved.</p>
+      </div>
+      <img class="footer__sticker" src="assets/img/thank-you.webp" alt="Thank you!" width="185" height="185" />
+    </footer>
+
+  </div>
+
+  <!-- Flaunte: case study coming soon -->
+  <dialog class="soon" id="comingSoon" aria-labelledby="soonTitle">
+    <img class="soon__logo" src="assets/img/logo-flaunte.webp" alt="Flaunte" width="81" height="23" />
+    <h2 class="soon__title" id="soonTitle">Coming soon</h2>
+    <p class="soon__text">The Flaunte Ecommerce Mobile App case study is getting its finishing touches. Check back soon!</p>
+    <button class="btn btn--primary soon__close" type="button" data-close-dialog>Back to projects</button>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

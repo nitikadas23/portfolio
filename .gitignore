@@ -1,0 +1,27 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependencies & build output (if tooling is added later)
+node_modules/
+dist/
+.cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Secrets / local environment — never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Hosting CLIs
+.vercel/
+.netlify/

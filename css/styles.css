@@ -1,0 +1,1322 @@
+/* =========================================================
+   Nitika Das — Portfolio landing page  (v2)
+   Built from Figma "Final: Portfolio-Landing page" (Main Frame, 1280px)
+   ========================================================= */
+
+/* ---------- Fonts (bundled locally) ---------- */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../assets/fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Colours (Figma variables) */
+  --bw-500: #919191;
+  --bw-600: #606060;
+  --bw-700: #333333;
+  --bw-800: #1f1f1f;
+  --ink: #1c1b18;
+  --warning-300: #feebca;
+  --warning-500: #fdc55f;
+  --warning-600: #fcb93f;
+  --hero-dark: #1f1f1f;
+  --page-bg: #fafafa;
+  --card-bg: #fdfcfb;          /* white @70% over the grid paper, made opaque so stacked cards don't show through */
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, sans-serif;
+
+  /* Layout */
+  --frame: 1280px;
+  --gutter: 24px;
+  --content: 1120px;
+  --section-gap: 120px;
+  --radius-lg: 24px;
+  --nav-h: 82px;
+
+  /* Motion */
+  --marquee-skills: 38s;       /* one full loop of the skills strip */
+  --marquee-peek: 48s;         /* one full loop of the photo strip  */
+  --wheel-turn: 60s;           /* one full anticlockwise turn of the tools wheel */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  position: relative;
+  margin: 0;
+  background-color: var(--page-bg);
+  color: var(--bw-700);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* grid-paper background (image layer at 60% × 30% opacity in Figma) */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/img/bg-grid.png") top center / 1280px auto repeat;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+img { display: block; max-width: none; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: var(--frame);
+  margin: 0 auto;
+  padding-top: var(--nav-h);
+  padding-bottom: 40px;
+}
+
+/* ---------- Shared type ---------- */
+.h2 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 48.4px;
+  color: var(--bw-700);
+  text-wrap: balance;
+}
+.h3 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lead,
+.sub {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--bw-600);
+}
+
+.section-head {
+  min-height: 93px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  font-family: inherit;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 50px;
+  color: var(--bw-800);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.btn__icon { width: 20px; height: 20px; flex: none; }
+.btn--primary {
+  height: 48px;
+  padding: 12px 20px 12px 24px;
+  background: var(--warning-500);
+}
+.btn--soft {
+  padding: 8px 12px 8px 16px;
+  background: var(--warning-300);
+  border: 1px solid var(--warning-600);
+}
+.btn:focus-visible,
+.nav a:focus-visible,
+.folder:focus-visible,
+.footer a:focus-visible { outline: 2px solid var(--bw-800); outline-offset: 3px; }
+
+/* ---------- Hover cursor (Figma "Mouse hover State") ----------
+   js/main.js draws the arrow as a page element that follows the mouse while it is over
+   anything interactive (a native cursor image this large flickers back to the default
+   pointer near the window edges in Chromium). Without JS / on touch: the normal pointer. */
+a[href],
+button,
+[role="button"],
+.project-card,
+.hero.is-open .hero__sticker img { cursor: pointer; }
+
+html.has-hover-cursor,
+html.has-hover-cursor * { cursor: none !important; }
+
+.hover-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  width: 51px;
+  height: 56px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  will-change: transform;
+}
+html.has-hover-cursor .hover-cursor { opacity: 1; }
+
+/* ---------- Absolute helpers & scaled stages ---------- */
+.abs { position: absolute; }
+
+/* A stage keeps a fixed design-size composition and scales it to fit
+   (see js/main.js). data-stage-w / data-stage-h = design size in px. */
+.stage { position: relative; overflow: hidden; }
+.stage__inner {
+  position: absolute;
+  top: 0;
+  left: var(--stage-x, 0px);
+  transform-origin: 0 0;
+  transform: scale(var(--k, 1));
+}
+
+/* ---------- Marquee (continuous linear motion) ---------- */
+@keyframes marquee { to { transform: translateX(var(--marquee-shift, -50%)); } }
+
+/* =========================================================
+   NAVIGATION — slides down (white 80%) when scrolling down,
+   hides when scrolling up, transparent at the very top.
+   ========================================================= */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: transform 0.45s var(--ease-out), background-color 0.3s ease;
+}
+.nav.is-solid { background: rgba(255, 255, 255, 0.8); }
+.nav.is-hidden { transform: translateY(-100%); }
+.nav.is-entering { animation: nav-in 0.45s var(--ease-out); }
+@keyframes nav-in { from { transform: translateY(-100%); } }
+
+.nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--frame);
+  height: var(--nav-h);
+  margin: 0 auto;
+  padding: 0 25.92px;
+}
+.nav__logo {
+  flex: 1 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.2;
+  text-transform: lowercase;
+  color: var(--bw-700);
+}
+.nav__links {
+  display: flex;
+  gap: 32px;
+  width: 326px;
+  height: 24px;
+  align-items: center;
+}
+.nav__links a {
+  flex: 1 0 0;
+  text-align: center;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--bw-700);
+  white-space: nowrap;
+}
+.nav__cta { flex: 1 0 0; display: flex; justify-content: flex-end; }
+.nav__toggle,
+.nav__menu { display: none; }
+
+/* =========================================================
+   HERO — pinned while the scroll drives Content → Open
+   ========================================================= */
+.hero-wrap {
+  position: relative;
+  /* full viewport width with 24px margins (breaks out of the 1280px page frame) */
+  width: var(--vw, 100vw);
+  margin-left: calc(50% - var(--vw, 100vw) / 2);
+  padding: 0 var(--gutter);
+  /* height = hero height + scroll distance + hold, set in js/main.js */
+}
+.hero-pin {
+  position: sticky;
+  top: var(--pin-top, 0px);
+}
+.hero-stage { overflow: visible; }
+
+.hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--hero-w, 1232px);   /* stretches with the screen (≥ 1232), set in js */
+  height: 720px;
+  border-radius: var(--radius-lg);
+  background: #f1cc59;            /* Figma fill under the sky image */
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero > * { position: absolute; }
+
+.hero__sky {
+  left: -24px;
+  top: -40px;
+  width: calc(100% + 48px);
+  height: 800px;
+  transform-origin: 50% 50%;
+}
+.hero__dark { inset: 0; background: var(--hero-dark); }
+
+.hero__big {
+  top: 90px;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 200px;
+  line-height: 1.1;
+  color: var(--bw-700);
+  white-space: nowrap;
+  transform: translateY(var(--ty, 0px));
+  opacity: 0;
+}
+/* Aligned with the intro text (56px): offsets cancel the glyphs' side bearings */
+.hero__big--left { left: calc(51px - 0.035em); }
+.hero__big--right { right: calc(53px - 0.015em); }
+
+.hero__story {
+  left: calc(50% - 249px);
+  top: 114px;
+  width: 498px;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 48.4px;
+  text-align: center;
+  color: var(--bw-700);
+  transform: translateY(var(--ty, 0px));
+  opacity: 0;
+}
+
+.media img { width: 100%; height: 100%; object-fit: cover; }
+
+.hero__portrait { opacity: 0; }   /* left/top/size set in js */
+/* Sticker = wrapper (position + upright drop shadow) > img (rotation + scale).
+   Shadow from Figma "Screen=Open": offset 0 3px, blur 1 (σ) → 2px, black 15%. */
+.hero__sticker {
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 2;
+  will-change: transform, filter;
+  pointer-events: none;
+}
+.hero__sticker img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero.is-open .hero__sticker img { pointer-events: auto; }
+
+/* Sticker hint pills below a sticker: music "Click to play / stop",
+   email "Click to reach out", laptop "Click to explore" */
+.sticker-hint {
+  position: absolute;
+  left: 0;
+  top: var(--hint-top, 50px);     /* just below the sticker artwork */
+  transform: translate(-50%, -4px);
+  padding: 4px 10px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.85);
+  font: 500 13px/1.4 var(--font-body);
+  color: var(--bw-700);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out);
+  pointer-events: none;
+}
+.sticker-hint.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.hero__sticker[data-action="song"] { z-index: 3; }  /* keep its hint above the clapper below */
+
+/* ---------- Hero onboarding (once per session) ----------
+   Step 1: hero dims to 25% black, only the music sticker stays lit with a tip.
+   Step 2: after the song is clicked on, a toast invites exploring the rest. */
+.onboard-dim {
+  inset: 0;
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.hero.is-onboarding .onboard-dim { opacity: 1; pointer-events: auto; }
+.hero.is-onboarding .hero__sticker[data-action="song"] { z-index: 6; }
+.hero.is-onboarding .sticker-card[data-card="listening"] { z-index: 7; }
+
+.onboard-ring {
+  position: absolute;
+  left: -70px;
+  top: -70px;
+  width: 140px;
+  height: 140px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(255, 255, 255, 0) 70%);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.5s ease, transform 0.5s var(--ease-out);
+  pointer-events: none;
+}
+.hero.is-onboarding .onboard-ring {
+  opacity: 1;
+  transform: scale(1);
+  animation: onboard-pulse 1.8s ease-in-out infinite;
+}
+@keyframes onboard-pulse {
+  0%, 100% { transform: scale(0.92); }
+  50%      { transform: scale(1.08); }
+}
+
+.onboard-tip,
+.onboard-toast {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--bw-800);
+  white-space: nowrap;
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);   /* same shadow as the sticker cards */
+  pointer-events: none;
+  opacity: 0;
+}
+.onboard-tip {
+  position: absolute;
+  left: 0;
+  top: -104px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(255, 247, 234, 0.97);         /* #FFF7EA, as the sticker cards */
+  font-size: 16px;
+  line-height: 1.4;
+  transform: translate(var(--tip-x, -50%), 8px);
+  transition: opacity 0.4s ease, transform 0.45s var(--ease-out);
+}
+.onboard-tip::after {                              /* little tail pointing at the sticker */
+  content: "";
+  position: absolute;
+  left: var(--tail-x, 50%);
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: inherit;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.hero.is-onboarding .onboard-tip {
+  opacity: 1;
+  transform: translate(var(--tip-x, -50%), 0);
+  animation: onboard-bob 2.4s ease-in-out 0.5s infinite;
+}
+@keyframes onboard-bob {
+  0%, 100% { transform: translate(var(--tip-x, -50%), 0); }
+  50%      { transform: translate(var(--tip-x, -50%), -5px); }
+}
+
+.onboard-toast {
+  left: 50%;
+  top: 222px;
+  z-index: 4;
+  padding: 10px 20px;
+  border-radius: 50px;
+  background: var(--warning-500);
+  font-size: 16px;
+  line-height: 1.4;
+  transform: translate(-50%, 10px) scale(0.96);
+  transition: opacity 0.45s ease, transform 0.5s var(--ease-out);
+}
+.onboard-toast.is-visible { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.is-onboarding .onboard-ring,
+  .hero.is-onboarding .onboard-tip { animation: none; }
+}
+.hero.is-open .hero__sticker img:focus-visible { outline: 2px solid var(--bw-800); outline-offset: 4px; border-radius: 8px; }
+
+/* Sticker overlays — positioned beside their sticker in js/main.js */
+.sticker-card {
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transform-origin: var(--origin, left center);
+  transition: opacity 0.28s ease, transform 0.35s var(--ease-out), visibility 0s linear 0.35s;
+  visibility: hidden;
+  pointer-events: none;
+}
+.sticker-card img { display: block; height: auto; }
+/* "Click to play" — shown under the music sticker when the browser blocks audio on hover */
+.song-hint {
+  z-index: 4;
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: rgba(255, 247, 234, 0.95);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--bw-800);
+  white-space: nowrap;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out), visibility 0s linear 0.3s;
+}
+.song-hint.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out), visibility 0s;
+}
+
+.sticker-card.is-visible {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity 0.28s ease, transform 0.35s var(--ease-out), visibility 0s;
+}
+
+.hero__name {
+  left: calc(50% - 160px);
+  top: 342px;
+  width: 320px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.1;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.hero__intro {
+  left: 56px;
+  top: 318px;
+  width: 483px;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--bw-700);
+  opacity: 0;
+  transform: translateY(var(--ty, 0px));
+}
+.hero__intro strong { font-weight: 700; }
+.hero__facts {
+  left: 56px;
+  top: 521px;
+  display: flex;
+  gap: 80px;
+  line-height: 1.4;
+  color: var(--bw-700);
+  opacity: 0;
+  transform: translateY(var(--ty, 0px));
+}
+.hero__facts div { display: flex; flex-direction: column; gap: 6px; }
+.hero__facts dt { font-weight: 400; font-size: 18px; }
+.hero__facts dd { font-weight: 700; font-size: 20px; }
+
+
+/* Scroll cue — mouse + arrow */
+.scroll-cue {
+  left: 50%;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--bw-700);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.scroll-cue__mouse {
+  position: relative;
+  width: 26px;
+  height: 40px;
+  border: 2px solid currentColor;
+  border-radius: 14px;
+}
+.scroll-cue__wheel {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: cue-wheel 1.6s ease-in-out infinite;
+}
+.scroll-cue__arrow {
+  width: 20px;
+  height: 20px;
+  animation: cue-arrow 1.6s ease-in-out infinite;
+}
+@keyframes cue-wheel {
+  0%   { transform: translateY(0); opacity: 1; }
+  70%  { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes cue-arrow {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(5px); }
+}
+
+.hero__tape {
+  position: absolute;
+  right: 60px;
+  top: 633px;
+  width: 284px;
+  height: auto;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+
+/* =========================================================
+   SKILLS MARQUEE
+   ========================================================= */
+.skills {
+  position: relative;
+  margin-top: 72px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9.6154%, #000 88.942%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 9.6154%, #000 88.942%, transparent 100%);
+}
+.skills__track {
+  display: flex;
+  width: max-content;
+  margin-left: var(--gutter);
+  animation: marquee var(--marquee-skills) linear infinite;
+}
+.skills__set {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding-right: 32px;
+  height: 52px;
+}
+.skills__set span {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--bw-700);
+  white-space: nowrap;
+}
+.skills__set img { flex: none; }
+
+/* =========================================================
+   PROJECTS — cards stack one by one on scroll
+   ========================================================= */
+.section { margin-top: var(--section-gap); }
+
+.projects__list {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin: 70px auto 0;
+  padding: 0 var(--gutter);
+}
+.project-card {
+  position: relative;
+  display: flex;
+  min-height: 373px;
+  padding: 24px 32px;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transform-origin: 50% 0;
+}
+.project-card:first-child { min-height: 372px; }
+/* The whole card is clickable: the CTA's hit area is stretched over the card */
+.project-card .btn--soft::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+.project-card .btn--soft:focus-visible { outline-offset: 3px; }
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  width: min(560px, calc(100% - 458px - 32px));
+}
+.project-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  min-height: 247px;
+}
+.project-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.project-card__logo {
+  /* asset includes 1px padding around the 24px-high logo row */
+  margin: -1px 0 15px -1px;
+  height: auto;
+  mix-blend-mode: multiply;      /* drop the logo files' own white background */
+}
+.project-card__logo--flaunte { width: 81px; margin: 0 0 13px; }
+
+.meta {
+  display: flex;
+  gap: 88px;
+  color: var(--bw-600);
+  line-height: 1.4;
+}
+.meta div { display: flex; flex-direction: column; gap: 6px; }
+.meta dt { font-weight: 400; font-size: 18px; }
+.meta dd { font-weight: 500; font-size: 20px; }
+
+.project-card__visual {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 458px;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* Stacking on scroll (desktop / large tablets) */
+@media (min-width: 601px) and (min-height: 560px) {
+  .project-card {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px + var(--i) * 20px);
+    will-change: transform;
+  }
+}
+
+/* =========================================================
+   TOOLS — wheel revolves anticlockwise
+   ========================================================= */
+.tools {
+  position: relative;
+  margin-top: var(--section-gap);
+  background: url("../assets/img/tools-bg.webp") center / 100% 100% no-repeat;
+}
+.tools__inner {
+  position: relative;
+  margin: 0 var(--gutter);
+  padding-top: 67.5px;
+}
+.tools__head { padding: 0; }
+.tools__stage {
+  margin-top: 58.5px;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 100px), transparent 100%);
+          mask-image: linear-gradient(180deg, #000 calc(100% - 100px), transparent 100%);
+}
+.wheel {
+  position: absolute;
+  left: 616px;
+  top: 450px;
+  width: 0;
+  height: 0;
+}
+.wheel__ring {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+}
+.wheel__ring--outer { left: -401px; top: -401px; width: 802px; height: 802px; border-width: 10px; border-color: rgba(0, 0, 0, 0.03); }
+.wheel__ring--inner { left: -326px; top: -326px; width: 652px; height: 652px; border-width: 2px;  border-color: rgba(0, 0, 0, 0.05); }
+
+.wheel__spin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: wheel-ccw var(--wheel-turn) linear infinite;
+}
+.wheel__slot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(var(--a)) translateY(-396px) rotate(calc(-1 * var(--a)));
+}
+.wheel__slot img {
+  position: absolute;
+  left: -50px;
+  top: -53.5px;
+  width: 100px;
+  height: 107px;
+  animation: wheel-cw var(--wheel-turn) linear infinite;   /* keeps each icon upright */
+}
+@keyframes wheel-ccw { to { transform: rotate(-360deg); } }
+@keyframes wheel-cw  { to { transform: rotate(360deg); } }
+
+.tools__person { left: 387px; top: 103px; width: 458px; height: auto; }
+
+/* =========================================================
+   EXPERIENCE — stacked folders; click one to expand it
+   ========================================================= */
+.experience { padding-top: 16px; scroll-margin-top: calc(var(--nav-h) + 8px); }
+.experience .folders {
+  max-width: var(--content);
+  margin: 0 auto;
+  transition: height 0.7s var(--ease-in-out);
+}
+.folder {
+  position: absolute;
+  left: 131px;
+  width: 858px;
+  height: 437px;
+  transition: top 0.7s var(--ease-in-out);
+}
+.folder[data-folder="1"] { top: 14px; }
+.folder[data-folder="2"] { top: 78px; }
+.folder[data-folder="3"] { top: 142px; }
+.folder[data-folder="4"] { top: 206px; }
+
+/* Cards variants: Goldenflitch / Awfis / Decode */
+.folders[data-open="1"] .folder[data-folder="2"] { top: 310px; }
+.folders[data-open="1"] .folder[data-folder="3"],
+.folders[data-open="2"] .folder[data-folder="3"] { top: 374px; }
+.folders:not([data-open="0"]) .folder[data-folder="4"] { top: 438px; }
+
+.folder__shape {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 906px;
+  height: auto;
+  pointer-events: none;
+}
+.folder__top {
+  position: absolute;
+  left: 24px;
+  top: 16px;
+  width: 810px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: gap 0.7s var(--ease-in-out);
+}
+.folder[data-folder="2"] .folder__top,
+.folder[data-folder="3"] .folder__top { gap: 64px; }
+.folders[data-open="2"] .folder[data-folder="2"] .folder__top,
+.folders[data-open="3"] .folder[data-folder="3"] .folder__top { gap: 16px; }
+
+.folder__title {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.folder__details {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--bw-700);
+}
+.folder__role { flex: 1 0 0; min-width: 1px; white-space: pre; }
+.folder__details > p:last-child { white-space: nowrap; }
+.folder__timeline { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.pill {
+  padding: 4px 12px;
+  border-radius: 50px;
+  background: var(--warning-500);
+  font-size: 18px;
+}
+.folder__list {
+  padding: 0;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--bw-600);
+}
+.folder__list li { margin-left: 27px; }
+.folder__headline {
+  position: absolute;
+  left: 153px;
+  top: 161px;
+  width: 551px;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 48.4px;
+  text-align: center;
+  white-space: pre-wrap;
+  text-wrap: balance;
+  color: var(--bw-700);
+}
+.folder__tape {
+  left: 772px;
+  top: 242px;
+  width: 190px;
+  height: auto;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.25));
+}
+
+/* =========================================================
+   SNEAK PEEK — continuous photo-stamp marquee
+   ========================================================= */
+.peek { padding-top: 20px; }
+.peek__strip { margin-top: -50px; }
+.peek__mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 500px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9.6154%, #000 88.942%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 9.6154%, #000 88.942%, transparent 100%);
+}
+.peek__track {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 500px;
+  --marquee-shift: -1155.8px;        /* width of one loop */
+  animation: marquee var(--marquee-peek) linear infinite;
+}
+.peek__set {
+  position: absolute;
+  top: 0;
+  width: 1155.8px;
+  height: 500px;
+}
+.peek__set img { height: auto; }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer {
+  position: relative;
+  margin: 0 var(--gutter);
+  padding: 60px 56px 30px;
+  border-radius: var(--radius-lg);
+  background: var(--warning-300);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.footer__main {
+  display: flex;
+  gap: 30px;
+  min-height: 256.2px;
+}
+.footer__left {
+  flex: 1 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+.footer__title {
+  width: 342px;
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 55px;
+  color: var(--bw-700);
+  text-wrap: balance;
+}
+.footer__cols {
+  display: flex;
+  justify-content: flex-end;
+  gap: 64px;
+  width: 401.5px;
+}
+.footer__col { display: flex; flex-direction: column; gap: 6px; }
+.footer__col h3 {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 48.4px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.footer__col a {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--bw-600);
+}
+.footer__bottom {
+  height: 49.2px;
+  margin-right: 8px;
+  padding-top: 30px;
+  border-top: 1px dashed var(--bw-500);
+}
+.footer__bottom p {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--bw-700);
+}
+.footer__sticker {
+  position: absolute;
+  right: 29px;
+  top: 245.6px;
+  width: 185px;
+  height: 185px;
+  pointer-events: none;
+}
+
+/* =========================================================
+   COMING SOON (Flaunte case study)
+   ========================================================= */
+.soon {
+  width: min(420px, calc(100vw - 32px));
+  padding: 32px 28px 28px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 247, 234, 0.98);           /* sticker-card cream */
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+  color: var(--bw-700);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-out);
+}
+.soon[open].is-shown { opacity: 1; transform: none; }
+.soon::backdrop { background: rgba(0, 0, 0, 0.25); }
+.soon__logo { width: 96px; height: auto; margin: 0 auto 18px; }
+.soon__title {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 14, "wdth" 100;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+}
+.soon__text {
+  margin-top: 12px;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--bw-600);
+}
+.soon__close { margin-top: 24px; border: 0; }
+
+/* =========================================================
+   TEXT ANIMATION — subtle fade-in + upward move
+   ========================================================= */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.8s ease var(--d, 0s),
+    transform 0.8s var(--ease-out) var(--d, 0s);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .skills__track,
+  .peek__track,
+  .wheel__spin,
+  .wheel__slot img,
+  .scroll-cue__wheel,
+  .scroll-cue__arrow { animation: none; }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1100px) {
+  :root { --section-gap: 96px; }
+  .h2 { font-size: 48px; line-height: 1.05; }
+}
+
+/* Project cards: stack the visual under the details */
+@media (max-width: 600px) {
+  .project-card { flex-direction: column; padding-bottom: 0; }
+  .project-card__body { width: 100%; }
+  .project-card__info { min-height: 0; }
+  .project-card__visual {          /* keep the visual pinned bottom-right, as on desktop */
+    position: relative;
+    align-self: flex-end;
+    width: min(calc(100% + 32px), 520px);
+    height: auto;
+    margin: 32px -32px 0 0;
+    aspect-ratio: 458 / 372;
+    object-position: left top;
+  }
+  .footer__main { flex-direction: column; gap: 48px; min-height: 0; }
+  .footer__cols { width: auto; justify-content: flex-start; }
+  .footer__bottom { padding-right: 200px; height: auto; }
+}
+
+@media (max-width: 600px) {
+  :root { --gutter: 16px; --section-gap: 72px; --nav-h: 108px; }
+  .nav__bar { flex-wrap: wrap; height: var(--nav-h); padding: 12px 16px; row-gap: 8px; align-content: center; }
+  .nav__links { order: 3; width: 100%; justify-content: center; gap: 24px; }
+  .nav__links a { flex: none; font-size: 16px; }
+  .btn--primary { height: 44px; padding: 10px 16px 10px 20px; font-size: 16px; }
+
+  .h2 { font-size: 38px; }
+  .lead, .sub { font-size: 17px; }
+  .h3 { font-size: 24px; }
+
+  .skills { margin-top: 56px; }
+  .skills__set { gap: 20px; padding-right: 20px; }
+  .skills__set span { font-size: 20px; }
+
+  .projects__list { margin-top: 48px; gap: 32px; }
+  .project-card { padding: 20px 20px 0; }
+  .project-card__visual { width: calc(100% + 20px); margin: 24px -20px 0 0; }
+  .meta { gap: 32px; }
+  .meta dt { font-size: 16px; }
+  .meta dd { font-size: 17px; }
+
+  .tools__inner { padding-top: 48px; }
+  .tools__stage { margin-top: 24px; }
+
+  .footer { padding: 40px 24px 24px; }
+  .footer__title { font-size: 40px; line-height: 46px; }
+  .footer__cols { gap: 40px; }
+  .footer__sticker { width: 120px; height: 120px; top: auto; bottom: 40px; right: 12px; }
+  .footer__bottom { padding-right: 110px; }
+}
+
+/* =========================================================
+   TABLET  (601px – 1023px)
+   Built from the Figma "Ipad size" frame (768px wide). Sizes are the
+   768 design; layouts stretch or scale to cover the tablet range.
+   js/main.js switches the hero / tools / folders / photo-strip stages
+   to their tablet frames over the same range.
+   ========================================================= */
+@media (min-width: 601px) and (max-width: 1023px) {
+  :root {
+    --nav-h: 60px;
+    --gutter: 24px;
+    --tab-side: 48px;              /* side margin of cards, folders and section content */
+  }
+
+  /* ---------- Navigation: logo + hamburger ---------- */
+  .nav__bar { padding: 0 56px; }
+  .nav__links,
+  .nav__cta { display: none; }
+  .nav__toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--bw-700);
+  }
+  .nav__toggle:focus-visible { outline: 2px solid var(--bw-800); outline-offset: 2px; }
+  .nav__menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    position: absolute;
+    top: calc(var(--nav-h) - 4px);
+    right: 24px;
+    width: 232px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(255, 247, 234, 0.97);          /* same card cream as the sticker overlays */
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.3s var(--ease-out), visibility 0s linear 0.3s;
+  }
+  .nav.is-menu-open .nav__menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.25s ease, transform 0.3s var(--ease-out), visibility 0s;
+  }
+  .nav__menu > a:not(.btn) {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--bw-700);
+  }
+  .nav__menu .btn { margin-top: 6px; align-self: stretch; }
+
+  /* ---------- Type scale ---------- */
+  .h2 { font-size: 40px; line-height: 44px; }
+  .lead { font-size: 16px; line-height: 1.4; }
+  .section-head { min-height: 0; gap: 12px; }
+  .section { margin-top: 70px; }
+
+  /* ---------- Hero (720 × 528 frame) ---------- */
+  .hero { height: 528px; border-radius: 16px; }
+  .hero__sky { left: 0; top: -143px; width: 100%; height: 720px; }
+  .hero__big { top: 53px; font-size: 94px; }
+  .hero__big--left { left: calc(25px - 0.035em); }
+  .hero__big--right { right: calc(26px - 0.015em); }
+  .hero__intro { left: 25px; top: 172px; width: 252px; font-size: 16px; line-height: 1.5; }
+  .hero__facts { left: 25px; top: 364px; gap: 52px; }
+  .hero__facts dt { font-size: 16px; }
+  .hero__facts dd { font-size: 17px; }
+  .hero__story { left: calc(50% - 190px); top: 70px; width: 380px; font-size: 32px; line-height: 35px; }
+  .hero__name { top: 254px; font-size: 26px; }
+  .scroll-cue { bottom: 16px; }
+  .hero__tape { right: 0; top: 484px; width: 180px; }
+  /* onboarding tip: nudge left so it stays inside the card next to the right column */
+  .onboard-tip { --tip-x: -72%; --tail-x: 72%; font-size: 15px; }
+  .onboard-toast { top: 150px; font-size: 15px; }
+
+  /* ---------- Skills strip ---------- */
+  .skills { margin-top: 52px; }
+  .skills__set span { font-size: 20px; }
+  .skills__set img { width: auto; height: 32px; }
+
+  /* ---------- Projects ---------- */
+  .projects__list {
+    max-width: none;
+    margin-top: 40px;
+    padding: 0 var(--tab-side);
+    gap: 56px;
+  }
+  .project-card {
+    min-height: 338px;
+    padding: 25px 24px 24px;
+    border-radius: 16px;
+  }
+  .project-card:first-child { min-height: 338px; }
+  .project-card__body { gap: 32px; width: min(420px, calc(100% - min(290px, 44vw - 40px))); }
+  .project-card__info { gap: 24px; min-height: 218px; }
+  .project-card__top { gap: 8px; }
+  .project-card__logo { width: 138px; margin: 0 0 7px; }
+  .project-card__logo--flaunte { width: 54px; margin: 0 0 8px; }
+  .h3 { font-size: 20px; }
+  .sub { font-size: 16px; line-height: 1.5; }
+  .meta { gap: 34px; }
+  .meta div { gap: 6px; }
+  .meta dt,
+  .meta dd { font-size: 16px; }
+  .btn--soft { padding: 7px 12px 7px 16px; font-size: 16px; }
+  .project-card__visual { width: min(290px, 44vw - 40px); }   /* 290 at 768, narrower on small tablets */
+
+  /* ---------- Tools (720 × 596 wheel frame) ---------- */
+  .tools { margin-top: 60px; }
+  .tools__inner { padding-top: 78px; }
+  .tools__stage { margin-top: 30px; }
+  .wheel { left: 360px; top: 348.5px; }
+  .wheel__ring--outer { left: -313px; top: -313px; width: 626px; height: 626px; border-width: 8px; }
+  .wheel__ring--inner { left: -255px; top: -255px; width: 510px; height: 510px; }
+  .wheel__slot { transform: rotate(var(--a)) translateY(-309px) rotate(calc(-1 * var(--a))); }
+  .wheel__slot img { left: -39px; top: -41.75px; width: 78px; height: 83.5px; }
+  .tools__person { left: 156.5px; top: 129.5px; width: 408px; }
+
+  /* ---------- Experience folders (672 wide) ---------- */
+  .experience { margin-top: 64px; padding-top: 0; }
+  .experience .folders { max-width: calc(100% - 2 * var(--tab-side)); overflow: visible; }   /* tape overhangs the folder */
+  .folder { left: 0; width: 672px; height: 429px; }
+  .folder[data-folder="1"] { top: 24px; }
+  .folder[data-folder="2"] { top: 80px; }
+  .folder[data-folder="3"] { top: 136px; }
+  .folder[data-folder="4"] { top: 192px; }
+  .folders[data-open="1"] .folder[data-folder="2"] { top: 296px; }
+  .folders[data-open="1"] .folder[data-folder="3"],
+  .folders[data-open="2"] .folder[data-folder="3"] { top: 352px; }
+  .folders:not([data-open="0"]) .folder[data-folder="4"] { top: 408px; }
+  .folder__shape { width: 720px; }
+  .folder__pin { display: none; }                    /* the tablet design has no pins */
+  .folder__top { left: 25px; top: 16px; width: 622px; gap: 16px; }
+  .folder[data-folder="2"] .folder__top,
+  .folder[data-folder="3"] .folder__top { gap: 56px; }
+  .folder__title { font-size: 20px; }
+  .folder__details { font-size: 16px; }
+  .pill { font-size: 16px; }
+  .folder__list { font-size: 16px; line-height: 1.5; }
+  .folder__list li { margin-left: 24px; }
+  .folder__headline { left: 86px; top: 164px; width: 500px; font-size: 39px; line-height: 43px; }
+  .folder__tape { left: 581px; top: 286px; width: 115px; }
+
+  /* ---------- Sneak peek ---------- */
+  .peek { margin-top: 96px; padding-top: 0; }
+  .peek__strip { margin-top: -72px; }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    min-height: 284px;
+    padding: 28px 24px 18px;
+    gap: 0;
+    border-radius: 16px;
+  }
+  .footer__main { min-height: 192px; gap: 24px; }
+  .footer__left { gap: 24px; }
+  .footer__title { width: auto; font-size: 40px; line-height: 44px; }
+  .footer__cols { width: auto; gap: 32px; }
+  .footer__col { gap: 6px; }
+  .footer__col h3 { margin-bottom: 4px; font-size: 20px; line-height: 28px; }
+  .footer__col a { font-size: 18px; }
+  .footer__bottom { height: auto; margin-right: 16px; padding-top: 22px; }
+  .footer__sticker { right: 30px; top: 157px; width: 120px; height: 120px; }
+}
