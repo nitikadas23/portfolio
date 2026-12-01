@@ -183,12 +183,22 @@
   let pShown = 0;
   let heroMetrics = { top: 0, pinTop: 0 };
 
+  // Portrait tablet: no scroll-driven scatter. The hero plays on its own after the intro,
+  // stops once the stickers have scattered, and then stays interactive (click / tap).
+  // Landscape tablet and desktop keep the pinned scroll animation.
+  const AUTO_DELAY = 500;          // ms after the stickers stick before they scatter
+  const AUTO_MS = 1800;            // scatter duration
+  let autoP = 0;
+  let autoStart = 0;
+  const isAuto = () => isTab() && window.innerHeight > window.innerWidth;
+
   function layoutHero() {
     applyHeroGeometry();
     const k = hero.stage._k || 1;
     const h = G.H * k;
-    SCROLL_DIST = Math.round(SCROLL_BASE * Math.max(0.45, k));
-    HOLD_DIST = Math.round(HOLD_BASE * Math.max(0.45, k));
+    const auto = isAuto();
+    SCROLL_DIST = auto ? 0 : Math.round(SCROLL_BASE * Math.max(0.45, k));
+    HOLD_DIST = auto ? 0 : Math.round(HOLD_BASE * Math.max(0.45, k));
     const W = hero.stage._w || G.W0;
     DX = (W - G.W0) / 2;
     hero.card.style.setProperty("--hero-w", W + "px");
@@ -200,6 +210,7 @@
   }
 
   function scrollProgress() {
+    if (isAuto()) return autoP;
     return clamp((window.scrollY - (heroMetrics.top - heroMetrics.pinTop)) / SCROLL_DIST);
   }
 
@@ -213,6 +224,10 @@
 
   function renderHero(now) {
     const t = now - t0;
+    if (isAuto() && introDone && autoP < 1) {
+      if (!autoStart) autoStart = now + AUTO_DELAY;
+      autoP = reduceMotion ? 1 : clamp((now - autoStart) / AUTO_MS);
+    }
     const pTarget = scrollProgress();
 
     // Scrolling during the intro fast-forwards it to the sticking step
@@ -291,7 +306,7 @@
 
     // Scroll cue: appears once the stickers are on the phone, leaves as you scroll
     const cueIn = introDone ? clamp((now - introDoneAt) / 500) : 0;
-    H.cue.style.opacity = cueIn * (1 - clamp(pShown * 5));
+    H.cue.style.opacity = isAuto() ? 0 : cueIn * (1 - clamp(pShown * 5));
   }
 
   /* ---------------------------------------------------------
