@@ -183,14 +183,15 @@
   let pShown = 0;
   let heroMetrics = { top: 0, pinTop: 0 };
 
-  // Portrait tablet: no scroll-driven scatter. The hero plays on its own after the intro,
-  // stops once the stickers have scattered, and then stays interactive (click / tap).
-  // Landscape tablet and desktop keep the pinned scroll animation.
+  // Phone and portrait tablet: no scroll-driven scatter. The hero plays on its own after the intro,
+  // stops once the stickers have scattered, then the "play the music sticker" onboarding shows by itself.
+  // Desktop and landscape tablet keep the pinned scroll animation (unchanged).
   const AUTO_DELAY = 500;          // ms after the stickers stick before they scatter
   const AUTO_MS = 1800;            // scatter duration
   let autoP = 0;
   let autoStart = 0;
-  const isAuto = () => isTab() && window.innerHeight > window.innerWidth;
+  const PHONE_MQ = window.matchMedia("(max-width: 600px)");
+  const isAuto = () => PHONE_MQ.matches || (isTab() && window.innerHeight > window.innerWidth);
 
   function layoutHero() {
     applyHeroGeometry();
