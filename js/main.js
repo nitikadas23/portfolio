@@ -19,12 +19,26 @@
        data-stage-floor            : optional minimum scale (then centred + cropped)
   --------------------------------------------------------- */
   const stages = Array.from(document.querySelectorAll(".stage"));
-  // Tablet range (Figma "Ipad size" frame): stages switch to their data-stage-*-tab sizes
-  const TAB_MQ = window.matchMedia("(min-width: 601px) and (max-width: 1023px)");
-  const isTab = () => TAB_MQ.matches;
+  // Layout modes — stages switch to their data-stage-*-mob / *-tab sizes:
+  //   mob  phones ≤ 600px                     (Figma "Mobile size", 390)
+  //   tab  portrait tablets 601–1199px        (Figma "Ipad size", 768)
+  //   desk everything else, incl. landscape tablets (desktop design, scaled)
+  const MOB_MQ = window.matchMedia("(max-width: 600px)");
+  const TAB_MQ = window.matchMedia("(min-width: 601px) and (max-width: 1199px) and (orientation: portrait)");
+  const layoutMode = () => (MOB_MQ.matches ? "mob" : TAB_MQ.matches ? "tab" : "desk");
+  // Width unit of the phone / tablet layers (matches --u in the CSS): 1 at the 390 / 768 frame
+  const unit = () => {
+    const vw = window.innerWidth, mode = layoutMode();
+    return mode === "mob" ? clamp(vw / 390, 0.9, 1.15) : mode === "tab" ? clamp(vw / 768, 1, 1.45) : 1;
+  };
+  // data-stage-* values; a "u" suffix (e.g. "0.41u") scales the value with that unit
   const stageNum = (stage, key, fallback) => {
-    const v = isTab() && stage.dataset[key + "Tab"] !== undefined ? stage.dataset[key + "Tab"] : stage.dataset[key];
-    return parseFloat(v === undefined ? fallback : v);
+    const mode = layoutMode();
+    const sfx = mode === "mob" ? "Mob" : mode === "tab" ? "Tab" : "";
+    let v = sfx ? stage.dataset[key + sfx] : undefined;
+    if (v === undefined) v = stage.dataset[key];
+    if (v === undefined) return parseFloat(fallback);
+    return /u$/.test(v) ? parseFloat(v) * unit() : parseFloat(v);
   };
 
   function layoutStages() {
@@ -34,7 +48,8 @@
       const h = stageNum(stage, "stageH");
       const floor = stageNum(stage, "stageFloor", 0);
       const avail = stage.clientWidth;
-      const k = Math.max(floor, Math.min(1, avail / w));
+      const max = stageNum(stage, "stageMax", 1);
+      const k = Math.max(floor, Math.min(max, avail / w));
       // data-stage-fluid: at full size the composition stretches to the available width
       const innerW = stage.dataset.stageFluid !== undefined && k === 1 ? Math.max(w, avail) : w;
       stage._w = innerW;
@@ -90,6 +105,7 @@
   document.addEventListener("click", (ev) => { if (!nav.contains(ev.target)) setMenu(false); });
   document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") setMenu(false); });
   TAB_MQ.addEventListener("change", () => setMenu(false));
+  MOB_MQ.addEventListener("change", () => setMenu(false));
 
   /* ---------------------------------------------------------
      3. Hero sequence  (Figma: Hero section with image)
@@ -155,25 +171,53 @@
   const PORTRAIT_B = [495.52, 111, 420.12, 608.81];
   const PORTRAIT_C = [396.5, 255, 439, 636];
 
-  // Active hero geometry: the desktop 1232 × 720 frame, or the tablet 720 × 528 frame
-  // (Figma "Ipad size"). Tablet positions are mapped from the desktop ones:
-  //   Default ring  → centred in the smaller card, 80% size
-  //   Content       → follows the tablet portrait (418→318 px wide, i.e. ×0.757)
-  //   Open          → columns at 110 / 610 px, heights ×0.733, 80% size
+  // Active hero geometry for the layout mode, in that mode's Figma frame:
+  //   desk  1232 × 720  (desktop "Hero section with image")
+  //   tab    720 × Hd   ("Hero section with image ipad", 720 × 900)
+  //   mob    358 × Hd   ("Hero section for mobile", 358 × 720)
+  // On tab / mob the card height Hd follows the viewport (js layoutHero), so the hero
+  // is the first screen: text and Open stickers are anchored to the top, the portrait
+  // (and the Content stickers on its phone) to the bottom.
+  const SMALL = {
+    // C = Open-state sticker [centre x, centre y, size factor vs desktop], calibrated to the Figma ink boxes
+    // ref = where the portrait area starts under the intro (Content); top = bottom of the Open headline
+    tab: { W0: 720, H0: 900, ref: 330, top: 150, ring: 0.85, portraitB: [224, 357, 383, 556], portraitC: [174, 446, 372, 539],
+           C: { workhard: [146, 210.5, 1.067], laptop: [566, 217.5, 0.896], envelope: [145.5, 342, 1.11],
+                headphones: [566, 351, 1.048], hello: [146, 488.5, 1.112], clapper: [568, 483.5, 0.936] } },
+    mob: { W0: 358, H0: 720, ref: 290, top: 100, ring: 0.6, portraitB: [41, 319, 277, 401], portraitC: [41, 383, 277, 401],
+           C: { workhard: [98.5, 148, 0.702], laptop: [260, 148.5, 0.627], envelope: [98.5, 239, 0.764],
+                headphones: [260.5, 240.5, 0.741], hello: [99, 340, 0.835], clapper: [261, 332, 0.679] } },
+  };
   let G = null;
-  function applyHeroGeometry() {
-    const tab = isTab();
-    if (G && G.tab === tab) return;
-    G = tab
-      ? { tab, W0: 720, H: 528, ring: { x: 360, y: 268 },
-          portraitB: [239, 68, 318, 460], portraitC: [194, 177, 332, 481] }
-      : { tab, W0: 1232, H: 720, ring: RING, portraitB: PORTRAIT_B, portraitC: PORTRAIT_C };
-    stickerEls.forEach(({ d }) => {
-      const A = tab ? [360 + (d.A[0] - 616) * 0.8, 268 + (d.A[1] - 365) * 0.8] : d.A;
-      const B = tab ? [239 + (d.B[0] - 495.52) * 0.757, 68 + (d.B[1] - 111) * 0.757, d.B[2] * 0.757, d.B[3]] : d.B;
-      const C = tab ? [360 + (d.C[0] - 616) * 0.685, d.C[1] * 0.733, d.C[2] * 0.8, d.C[3]] : d.C;
+  function applyHeroGeometry(mode, Hd) {
+    if (G && G.mode === mode && G.H === Hd) return;
+    if (mode === "desk") {
+      G = { mode, W0: 1232, H: 720, ring: RING, portraitB: PORTRAIT_B, portraitC: PORTRAIT_C };
+      stickerEls.forEach(({ d }) => {
+        const dx = d.A[0] - RING.x, dy = d.A[1] - RING.y;
+        d.cur = { A: d.A, B: d.B, C: d.C, sA: 1, r: Math.hypot(dx, dy), theta: Math.atan2(dx, -dy) * 180 / Math.PI };
+      });
+      return;
+    }
+    const P = SMALL[mode];
+    // Content: the portrait grows / shrinks with the room under the intro text (P.ref)
+    const pc = clamp((Hd - P.ref) / (P.H0 - P.ref), 0.55, 1.2);
+    // Open: stickers spread over the height, portrait scales with it
+    const f = clamp(Hd / P.H0, 0.72, 1.15);
+    const fit = (r, sc) => {                          // scale a design rect, keep its centre x and its bottom gap
+      const cx = r[0] + r[2] / 2, gap = P.H0 - (r[1] + r[3]);
+      const w = r[2] * sc, h = r[3] * sc;
+      return [cx - w / 2, Hd - gap * sc - h, w, h];
+    };
+    G = { mode, W0: P.W0, H: Hd, ring: { x: P.W0 / 2, y: Hd / 2 }, portraitB: fit(P.portraitB, pc), portraitC: fit(P.portraitC, f) };
+    const s = G.portraitB[2] / PORTRAIT_B[2];          // Content stickers ride on the (resized) portrait's phone
+    stickerEls.forEach((st) => {
+      const d = st.d, c = P.C[st.el.dataset.sticker];
+      const A = [G.ring.x + (d.A[0] - RING.x) * P.ring, G.ring.y + (d.A[1] - RING.y) * P.ring];
+      const B = [G.portraitB[0] + (d.B[0] - PORTRAIT_B[0]) * s, G.portraitB[1] + (d.B[1] - PORTRAIT_B[1]) * s, d.B[2] * s, d.B[3]];
+      const C = [c[0], P.top + (c[1] - P.top) * f, d.C[2] * c[2] * clamp(f, 0.8, 1.08), d.C[3]];
       const dx = A[0] - G.ring.x, dy = A[1] - G.ring.y;
-      d.cur = { A, B, C, sA: tab ? 0.8 : 1, r: Math.hypot(dx, dy), theta: Math.atan2(dx, -dy) * 180 / Math.PI };
+      d.cur = { A, B, C, sA: P.ring, r: Math.hypot(dx, dy), theta: Math.atan2(dx, -dy) * 180 / Math.PI };
     });
   }
 
@@ -183,36 +227,53 @@
   let pShown = 0;
   let heroMetrics = { top: 0, pinTop: 0 };
 
-  // Phone and portrait tablet: no scroll-driven scatter. The hero plays on its own after the intro,
-  // stops once the stickers have scattered, then the "play the music sticker" onboarding shows by itself.
-  // Desktop and landscape tablet keep the pinned scroll animation (unchanged).
-  const AUTO_DELAY = 500;          // ms after the stickers stick before they scatter
-  const AUTO_MS = 1800;            // scatter duration
-  let autoP = 0;
-  let autoStart = 0;
-  const PHONE_MQ = window.matchMedia("(max-width: 600px)");
-  const isAuto = () => PHONE_MQ.matches || (isTab() && window.innerHeight > window.innerWidth);
-
   function layoutHero() {
-    applyHeroGeometry();
-    const k = hero.stage._k || 1;
+    const mode = layoutMode();
+    let k = hero.stage._k || 1;
+    const navH = document.querySelector(".nav__bar").offsetHeight || 82;
+    let Hd = 720, pinTop;
+    if (mode === "desk") {
+      applyHeroGeometry(mode, Hd);
+    } else {
+      // Phones / portrait tablets: the Figma frame is fitted to the card width (k), so the
+      // name, text and stickers scale with the device. The card height Hd (design px)
+      // fills the first screen; applyHeroGeometry() resizes the portrait and spreads the
+      // stickers to that height, so nothing overlaps on short or tall screens.
+      const P = SMALL[mode], u = unit();
+      pinTop = navH + (mode === "mob" ? 8 * u : 0);
+      const below = (mode === "mob" ? 56 : 64) * u;      // room for the skills strip
+      const availW = hero.stage.clientWidth;
+      const availH = window.innerHeight - pinTop - below;
+      k = availW / P.W0;
+      Hd = Math.round(clamp(availH / k, P.H0 * 0.72, P.H0 * 1.3));
+      const inner = hero.stage.querySelector(".stage__inner");
+      inner.style.width = P.W0 + "px";
+      inner.style.height = Hd + "px";
+      hero.stage.style.setProperty("--k", k);
+      hero.stage.style.setProperty("--stage-x", "0px");
+      hero.stage.style.height = Hd * k + "px";
+      hero.stage._k = k;
+      hero.stage._w = P.W0;
+      applyHeroGeometry(mode, Hd);
+    }
+    hero.stage.style.setProperty("--hero-h", Hd + "px");
     const h = G.H * k;
-    const auto = isAuto();
-    SCROLL_DIST = auto ? 0 : Math.round(SCROLL_BASE * Math.max(0.45, k));
-    HOLD_DIST = auto ? 0 : Math.round(HOLD_BASE * Math.max(0.45, k));
+    SCROLL_DIST = Math.round(SCROLL_BASE * Math.max(0.45, k));
+    HOLD_DIST = Math.round(HOLD_BASE * Math.max(0.45, k));
     const W = hero.stage._w || G.W0;
     DX = (W - G.W0) / 2;
     hero.card.style.setProperty("--hero-w", W + "px");
-    const pinTop = clamp((window.innerHeight - h) / 2, 0, parseFloat(getComputedStyle(root).getPropertyValue("--nav-h")) || 82);
-    hero.wrap.style.height = h + SCROLL_DIST + HOLD_DIST + "px";
+    if (pinTop === undefined) pinTop = clamp((window.innerHeight - h) / 2, 0, navH);
+    // the pinned block is the hero card + the skills strip under it (no empty gap while pinned)
+    hero.wrap.style.height = hero.pin.offsetHeight + SCROLL_DIST + HOLD_DIST + "px";
     hero.pin.style.setProperty("--pin-top", pinTop + "px");
     heroMetrics.pinTop = pinTop;
     heroMetrics.top = hero.wrap.getBoundingClientRect().top + window.scrollY;
   }
 
   function scrollProgress() {
-    if (isAuto()) return autoP;
-    return clamp((window.scrollY - (heroMetrics.top - heroMetrics.pinTop)) / SCROLL_DIST);
+    // starts at 0 on load: nothing advances until the visitor actually scrolls
+    return clamp((window.scrollY - Math.max(0, heroMetrics.top - heroMetrics.pinTop)) / SCROLL_DIST);
   }
 
   // Wrapper carries position + the Figma drop shadow (0 3px, blur 1σ, 15% black) so the
@@ -225,10 +286,6 @@
 
   function renderHero(now) {
     const t = now - t0;
-    if (isAuto() && introDone && autoP < 1) {
-      if (!autoStart) autoStart = now + AUTO_DELAY;
-      autoP = reduceMotion ? 1 : clamp((now - autoStart) / AUTO_MS);
-    }
     const pTarget = scrollProgress();
 
     // Scrolling during the intro fast-forwards it to the sticking step
@@ -307,7 +364,7 @@
 
     // Scroll cue: appears once the stickers are on the phone, leaves as you scroll
     const cueIn = introDone ? clamp((now - introDoneAt) / 500) : 0;
-    H.cue.style.opacity = isAuto() ? 0 : cueIn * (1 - clamp(pShown * 5));
+    H.cue.style.opacity = cueIn * (1 - clamp(pShown * 5));
   }
 
   /* ---------------------------------------------------------
@@ -404,7 +461,8 @@
     const boxW = w - 40, boxH = h - 40;       // visible card (without the shadow margin)
     const gap = 10;
     const onLeft = (left + right) / 2 < (hero.stage._w || G.W0) / 2;  // left column → card opens to the right
-    const x = onLeft ? right + gap - 20 : left - gap - boxW - 20;
+    const W = hero.stage._w || G.W0;
+    const x = clamp(onLeft ? right + gap : left - gap - boxW, 6, W - boxW - 6) - 20;   // stay inside the card
     const y = clamp(cy - boxH / 2, 8, G.H - boxH - 8) - 13;
     card.style.left = x + "px";
     card.style.top = y + "px";
@@ -551,6 +609,7 @@
     folders.dataset.open = String(n);
     folders.dataset.stageH = n ? "890" : "657";      // desktop Cards variants
     folders.dataset.stageHTab = n ? "837" : "621";   // tablet: open folder pushes the rest down 216px
+    folders.dataset.stageHMob = n ? "890" : "597";   // mobile: open folder pushes the rest down 293px
     folderEls.forEach((f) => f.setAttribute("aria-expanded", String(f.dataset.folder === String(n))));
     layoutStages();
     layoutHero();

@@ -59,7 +59,7 @@
            Open     → on scroll they spread out around the portrait -->
       <section class="hero-wrap" id="hero">
         <div class="hero-pin">
-          <div class="stage hero-stage" data-stage-w="1232" data-stage-h="720" data-stage-w-tab="720" data-stage-h-tab="528" data-stage-fluid>
+          <div class="stage hero-stage" data-stage-w="1232" data-stage-h="720" data-stage-w-tab="720" data-stage-h-tab="900" data-stage-w-mob="358" data-stage-h-mob="720" data-stage-fluid>
             <div class="stage__inner">
               <div class="hero" id="heroCard">
 
@@ -76,7 +76,7 @@
                 <p class="hero__big hero__big--right" aria-hidden="true">das</p>
 
                 <!-- Open screen: headline -->
-                <h2 class="hero__story">Every Pixel has<br />a Story!</h2>
+                <h2 class="hero__story"><span class="t-desk">Every Pixel has<br />a Story!</span><span class="t-small">Every pixel has<br />a story!</span></h2>
 
                 <!-- Portrait (Figma: image 19934) -->
                 <div class="media hero__portrait">
@@ -145,29 +145,29 @@
               <img class="hero__tape" src="assets/img/tape-check.webp" alt="" />
             </div>
           </div>
+          <!-- ============ SKILLS MARQUEE ============ -->
+          <section class="skills" aria-label="Skills">
+            <div class="marquee skills__track">
+              <div class="skills__set">
+                <span>Product Design</span>
+                <img src="assets/img/skill-1.webp" alt="" width="59" height="51" />
+                <span>AI-Assisted Design</span>
+                <img src="assets/img/skill-2.webp" alt="" width="53" height="52" />
+                <span>User-Centred Design</span>
+                <img src="assets/img/skill-3.webp" alt="" width="43" height="52" />
+                <span>Wire framing &amp; Prototyping</span>
+                <img src="assets/img/skill-2.webp" alt="" width="53" height="52" />
+                <span>High-Fidelity Designs</span>
+                <img src="assets/img/skill-1.webp" alt="" width="59" height="51" />
+                <span>Interaction Design</span>
+                <img src="assets/img/skill-2.webp" alt="" width="53" height="52" />
+              </div>
+              <!-- duplicate set is added by js/main.js for the seamless loop -->
+            </div>
+          </section>
         </div>
       </section>
 
-      <!-- ============ SKILLS MARQUEE ============ -->
-      <section class="skills" aria-label="Skills">
-        <div class="marquee skills__track">
-          <div class="skills__set">
-            <span>Product Design</span>
-            <img src="assets/img/skill-1.webp" alt="" width="59" height="51" />
-            <span>AI-Assisted Design</span>
-            <img src="assets/img/skill-2.webp" alt="" width="53" height="52" />
-            <span>User-Centred Design</span>
-            <img src="assets/img/skill-3.webp" alt="" width="43" height="52" />
-            <span>Wire framing &amp; Prototyping</span>
-            <img src="assets/img/skill-2.webp" alt="" width="53" height="52" />
-            <span>High-Fidelity Designs</span>
-            <img src="assets/img/skill-1.webp" alt="" width="59" height="51" />
-            <span>Interaction Design</span>
-            <img src="assets/img/skill-2.webp" alt="" width="53" height="52" />
-          </div>
-          <!-- duplicate set is added by js/main.js for the seamless loop -->
-        </div>
-      </section>
 
       <!-- ============ PROJECTS (stacking cards) ============ -->
       <section class="section projects" id="projects">
@@ -194,7 +194,8 @@
               <a class="btn btn--soft" href="https://www.figma.com/proto/Y8dTqyKHNnbEF1N6OaxEI2/Rate?node-id=2321-313&amp;p=f&amp;viewport=45%2C316%2C0.04&amp;t=sL5QqVBaDkFE1mA6-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2321%3A313&amp;page-id=2318%3A312" target="_blank" rel="noopener noreferrer" data-reveal style="--d:.24s">Read Case Study <svg class="btn__icon"><use href="#icon-arrow" /></svg></a>
             </div>
             <picture>
-              <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/project-1.webp" />
+              <source media="(max-width: 600px)" srcset="assets/img/mob/project-1.webp" />
+              <source media="(min-width: 601px) and (max-width: 1199px) and (orientation: portrait)" srcset="assets/img/tab/project-1.webp" />
               <img class="project-card__visual" src="assets/img/project-1.webp" alt="Awfis co-working mobile app preview" width="458" height="372" />
             </picture>
           </article>
@@ -215,7 +216,8 @@
               <a class="btn btn--soft" href="https://www.figma.com/proto/Y8dTqyKHNnbEF1N6OaxEI2/Rate?node-id=2337-1199&amp;p=f&amp;viewport=45%2C316%2C0.04&amp;t=pqz8v6um182xxv7l-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2337%3A1199&amp;page-id=2332%3A912" target="_blank" rel="noopener noreferrer" data-reveal style="--d:.24s">Read Case Study <svg class="btn__icon"><use href="#icon-arrow" /></svg></a>
             </div>
             <picture>
-              <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/project-2.webp" />
+              <source media="(max-width: 600px)" srcset="assets/img/mob/project-2.webp" />
+              <source media="(min-width: 601px) and (max-width: 1199px) and (orientation: portrait)" srcset="assets/img/tab/project-2.webp" />
               <img class="project-card__visual" src="assets/img/project-2.webp" alt="Awfis website preview" width="458" height="373" />
             </picture>
           </article>
@@ -236,7 +238,8 @@
               <a class="btn btn--soft" href="https://www.figma.com/proto/Y8dTqyKHNnbEF1N6OaxEI2/Rate?node-id=2522-1057&amp;p=f&amp;viewport=89%2C205%2C0.05&amp;t=w8To1RRwrKIaWtq6-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2522%3A1057&amp;page-id=2522%3A973" target="_blank" rel="noopener noreferrer" data-reveal style="--d:.24s">Read Case Study <svg class="btn__icon"><use href="#icon-arrow" /></svg></a>
             </div>
             <picture>
-              <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/project-3.webp" />
+              <source media="(max-width: 600px)" srcset="assets/img/mob/project-3.webp" />
+              <source media="(min-width: 601px) and (max-width: 1199px) and (orientation: portrait)" srcset="assets/img/tab/project-3.webp" />
               <img class="project-card__visual" src="assets/img/project-3.webp" alt="Awfis podcast studio website preview" width="458" height="373" />
             </picture>
           </article>
@@ -247,7 +250,7 @@
                 <div class="project-card__top project-card__top--flaunte">
                   <img class="project-card__logo project-card__logo--flaunte" src="assets/img/logo-flaunte.webp" alt="Flaunte" width="81" height="23" />
                   <h3 class="h3" data-reveal>Flaunte Ecommerce Mobile App</h3>
-                  <p class="sub" data-reveal style="--d:.08s">Placeholder content</p>
+                  <p class="sub" data-reveal style="--d:.08s">Designing a seamless shopping &amp; booking experience, from discovering products to booking services.</p>
                 </div>
                 <dl class="meta" data-reveal style="--d:.16s">
                   <div><dt>My Role</dt><dd>UI/UX Designer</dd></div>
@@ -257,7 +260,8 @@
               <button class="btn btn--soft" type="button" data-coming-soon aria-haspopup="dialog" data-reveal style="--d:.24s">Read Case Study <svg class="btn__icon"><use href="#icon-arrow" /></svg></button>
             </div>
             <picture>
-              <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/project-4.webp" />
+              <source media="(max-width: 600px)" srcset="assets/img/mob/project-4.webp" />
+              <source media="(min-width: 601px) and (max-width: 1199px) and (orientation: portrait)" srcset="assets/img/tab/project-4.webp" />
               <img class="project-card__visual" src="assets/img/project-4.webp" alt="Flaunte ecommerce app preview" width="458" height="373" />
             </picture>
           </article>
@@ -272,7 +276,7 @@
             <h2 class="h2" id="tools-title" data-reveal>Tools i swear by</h2>
             <p class="lead" data-reveal style="--d:.1s">Set of tools that fuel my creativity and streamline my design process.</p>
           </div>
-          <div class="stage tools__stage" data-stage-w="1232" data-stage-h="557" data-stage-w-tab="720" data-stage-h-tab="596">
+          <div class="stage tools__stage" data-stage-w="1232" data-stage-h="557" data-stage-w-tab="720" data-stage-h-tab="596" data-stage-max-tab="1.45" data-stage-w-mob="358" data-stage-h-mob="339" data-stage-max-mob="1.2">
             <div class="stage__inner">
               <div class="wheel" id="wheel" aria-label="Figma, Framer, Claude, Illustrator, Notion, v0 and Lovable">
                 <span class="wheel__ring wheel__ring--outer"></span>
@@ -303,12 +307,13 @@
 
       <!-- ============ EXPERIENCE (folders expand on click) ============ -->
       <section class="section experience" id="experience">
-        <div class="stage folders" id="folders" data-stage-w="1120" data-stage-h="657" data-stage-w-tab="672" data-stage-h-tab="621" data-open="0">
+        <div class="stage folders" id="folders" data-stage-w="1120" data-stage-h="657" data-stage-w-tab="672" data-stage-h-tab="621" data-stage-max-tab="1.45" data-stage-w-mob="358" data-stage-h-mob="597" data-stage-max-mob="1.2" data-open="0">
           <div class="stage__inner">
 
             <div class="folder" data-folder="1" role="button" tabindex="0" aria-expanded="false" aria-label="Goldenflitch Studios">
               <picture>
-                <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/folder-1.webp" />
+                <source media="(max-width: 600px)" srcset="assets/img/mob/folder-1.webp" />
+                <source media="(min-width: 601px) and (max-width: 1199px) and (orientation: portrait)" srcset="assets/img/tab/folder-1.webp" />
                 <img class="folder__shape" src="assets/img/folder-1.webp" alt="" />
               </picture>
               <div class="folder__top">
@@ -327,7 +332,8 @@
 
             <div class="folder" data-folder="2" role="button" tabindex="0" aria-expanded="false" aria-label="Awfis Private Limited">
               <picture>
-                <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/folder-2.webp" />
+                <source media="(max-width: 600px)" srcset="assets/img/mob/folder-2.webp" />
+                <source media="(min-width: 601px) and (max-width: 1199px) and (orientation: portrait)" srcset="assets/img/tab/folder-2.webp" />
                 <img class="folder__shape" src="assets/img/folder-2.webp" alt="" />
               </picture>
               <img class="abs folder__pin" src="assets/img/pin-1.webp" alt="" style="left:395px; top:0; width:149px;" />
@@ -347,7 +353,8 @@
 
             <div class="folder" data-folder="3" role="button" tabindex="0" aria-expanded="false" aria-label="Decode Pathshala">
               <picture>
-                <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/folder-3.webp" />
+                <source media="(max-width: 600px)" srcset="assets/img/mob/folder-3.webp" />
+                <source media="(min-width: 601px) and (max-width: 1199px) and (orientation: portrait)" srcset="assets/img/tab/folder-3.webp" />
                 <img class="folder__shape" src="assets/img/folder-3.webp" alt="" />
               </picture>
               <img class="abs folder__pin" src="assets/img/pin-2.webp" alt="" style="left:506px; top:-3px; width:149px;" />
@@ -367,7 +374,8 @@
 
             <div class="folder folder--front" data-folder="4">
               <picture>
-                <source media="(min-width: 601px) and (max-width: 1023px)" srcset="assets/img/tab/folder-4.webp" />
+                <source media="(max-width: 600px)" srcset="assets/img/mob/folder-4.webp" />
+                <source media="(min-width: 601px) and (max-width: 1199px) and (orientation: portrait)" srcset="assets/img/tab/folder-4.webp" />
                 <img class="folder__shape" src="assets/img/folder-4.webp" alt="" />
               </picture>
               <h2 class="folder__headline" data-reveal>Where I&nbsp; have delivered solutions with value</h2>
@@ -384,7 +392,7 @@
           <h2 class="h2" id="peek-title" data-reveal>A sneak peek into my life</h2>
           <p class="lead" data-reveal style="--d:.1s">The life I have away from the screens and pixels.</p>
         </div>
-        <div class="stage peek__strip" data-stage-w="1280" data-stage-h="500" data-stage-floor="0.55" data-stage-h-tab="440" data-stage-floor-tab="1">
+        <div class="stage peek__strip" data-stage-w="1280" data-stage-h="500" data-stage-floor="0.55" data-stage-h-tab="440" data-stage-floor-tab="1u" data-stage-floor-mob="0.41u">
           <div class="stage__inner">
             <div class="peek__mask">
               <div class="peek__track">
